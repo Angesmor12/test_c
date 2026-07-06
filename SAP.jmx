@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="SAP">
+      <stringProp name="TestPlan.comments">Pruebas de los servicios de SAP.</stringProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="Variables definidas por el Usuario">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="SAP_Thread">
+        <stringProp name="TestPlan.comments">Grupo de hilos SAP.</stringProp>
+        <intProp name="ThreadGroup.num_threads">5000</intProp>
+        <intProp name="ThreadGroup.ramp_time">240</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Controlador Bucle">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="Three_Results">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\Angelo\Desktop\test_estrés\reportes\sap_tree.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Report" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="StatGraphVisualizer" testclass="ResultCollector" testname="Graphics" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="TestPlan.comments">Gráfico SAP.</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graphics_Results" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="TestPlan.comments">Gráfico de Resultados SAP.</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="SimpleDataWriter" testclass="ResultCollector" testname="Save_report">
+          <boolProp name="ResultCollector.error_logging">true</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Users\Angelo\Desktop\test_estrés\reportes\sap.csv</stringProp>
+          <stringProp name="TestPlan.comments">Guardar reporte de SAP.</stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Services">
+          <stringProp name="TestPlan.comments">Servicios SAP.</stringProp>
+        </GenericController>
+        <hashTree>
+          <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Set_Dynamic_Fields">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="script">import groovy.json.JsonSlurper
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+
+// Establecer sesión
+
+def cookie = props.get(&quot;sessionCookie&quot;)
+def expiration = props.get(&quot;sessionCookieExpiration&quot;) as Long
+def now = System.currentTimeMillis()
+
+if (cookie == null || expiration == null || now &gt;= expiration) {
+
+	def url = new URL(&quot;https://ds01-mxadv.it-adventa.solutions:50000/b1s/v2/Login&quot;)
+	def conn = url.openConnection()
+	
+	conn.setRequestMethod(&quot;POST&quot;)
+	conn.setRequestProperty(&quot;Content-Type&quot;, &quot;application/json&quot;)
+	conn.setDoOutput(true) 
+
+	def payload = &quot;&quot;&quot;
+		{&quot;CompanyDB&quot;: &quot;INTEGRALESBLOQUE2&quot;, &quot;UserName&quot;: &quot;manager2&quot;, &quot;Password&quot;: &quot;qwerty&quot;}
+	&quot;&quot;&quot;
+	
+	conn.outputStream.withWriter(&quot;UTF-8&quot;) { writer -&gt; writer &lt;&lt; payload}
+	
+	def response = conn.inputStream.text
+
+	def json = new JsonSlurper().parseText(response)
+
+	cookie = json.SessionId.toString()
+	props.put(&quot;sessionCookie&quot;, cookie)
+
+	def newExpiration = System.currentTimeMillis() + (25 * 60 * 1000)
+    	props.put(&quot;sessionCookieExpiration&quot;, newExpiration.toString())
+}
+
+vars.put(&quot;sessionCookie&quot;, cookie)
+
+// Archivo JSON que contiene los acuerdos globales.
+def file = new File(&quot;C:/Users/Angelo/Desktop/test_estrés/blanket_agreements.json&quot;)
+def json = new JsonSlurper().parse(file)
+
+def body = json[0].body[0]
+def agreementItems = body.BlanketAgreements_ItemsLines
+
+// Obtengo el índice
+def productIndex = vars.get(&quot;product_index&quot;) as Integer
+def iterations = 10
+def index = productIndex.intdiv(iterations)
+
+// Seteo de datos globales
+def actualDate = LocalDate.now().format(DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;))
+def exchangeId = vars.get(&quot;counter_U_TS_IdCanje&quot;)
+
+// Seteo de datos a partir del índice
+def agreementNo = body.AgreementNo
+def itemCode = agreementItems[index].ItemNo
+def itemDescription = agreementItems[index].ItemDescription
+def u_TS_Puntos = agreementItems[index].U_TS_Puntos
+def u_TS_Categoria = agreementItems[index].U_TS_Categoria
+def u_TS_ClasificacionProducto = agreementItems[index].U_TS_Clasificacionprd
+
+def u_TS_IDAdbox = body.U_TS_IDAdbox
+
+def bpCode = body.BPCode
+
+def addressExtension = &quot;&quot;
+def electronicExtension = &quot;&quot;
+def physicalExtension = &quot;&quot;
+def electronicDocumentLinesExtension = &quot;&quot;
+
+def series = 109
+if (u_TS_ClasificacionProducto == &quot;Fisico&quot;) {
+    series = 108
+}
+
+
+//if (u_TS_ClasificacionProducto == &quot;Fisico&quot;) {
+    addressExtension = &quot;&quot;&quot;
+    &quot;AddressExtension&quot;: {
+        &quot;ShipToStreet&quot;: &quot;OBRERO MUNDIAL#644&quot;,
+        &quot;ShipToStreetNo&quot;: &quot;123&quot;,
+        &quot;ShipToBlock&quot;: &quot;N/A&quot;,
+        &quot;ShipToCity&quot;: &quot;BENITO JUAREZ&quot;,
+        &quot;ShipToZipCode&quot;: 0,
+        &quot;ShipToState&quot;: &quot;VER&quot;,
+        &quot;ShipToCountry&quot;: &quot;MX&quot;,
+        &quot;ShipToAddress2&quot;: &quot;N/A&quot;,
+        &quot;U_TS_NumeroInteriorS&quot;: &quot;N/A&quot;,
+        &quot;U_TS_EntreCalle1S&quot;: &quot;N/A&quot;,
+        &quot;U_TS_EntreCalle2S&quot;: &quot;N/A&quot;,
+        &quot;U_TS_ReferenciaS&quot;: &quot;CEDIS PEPSICOGAMESASABRITAS&quot;,
+        &quot;U_TS_CedisSucursalS&quot;: 1003,
+        &quot;U_TS_NombreCedisSucursalS&quot;: &quot;1003- BENITO JUAREZ&quot;
+    },&quot;&quot;&quot;
+
+    physicalExtension = &quot;&quot;&quot;
+	   &quot;U_TS_Contacto&quot;: &quot;PRUEBA BIS BIS&quot;,
+	   &quot;U_TS_Correo&quot;: &quot;pablogutierrezmald@gmail.com&quot;,
+	   &quot;U_TS_FolioCanje&quot;: 171674,&quot;&quot;&quot;
+//}
+//else{
+	electronicExtension = &quot;&quot;&quot;
+        &quot;U_TS_PedidoEReward&quot;: null,
+        &quot;U_TS_ERewardCanjeId&quot;: null,
+        &quot;U_TS_NOMBREUSUARIO&quot;: &quot;PRUEBA&quot;,
+        &quot;U_TS_APELLIDOUSUARIO&quot;: &quot;BIS BIS&quot;,
+        &quot;U_TS_CORREOUSUARIO&quot;: &quot;PabloGutierrezmald@gmail.com&quot;,
+        &quot;U_TS_CELULARUSUARIO&quot;: &quot;22&quot;,&quot;&quot;&quot;
+
+      electronicDocumentLinesExtension = &quot;&quot;&quot;
+		&quot;U_TS_NombreMonedero&quot;: null,
+           &quot;U_TS_TelefonoRecarga&quot;: &quot;&quot;,
+           &quot;U_TS_CompaniaRecarga&quot;: &quot;&quot;,
+           &quot;U_TS_ContactoEntrega&quot;: null,
+           &quot;U_TS_CelularContactoEntrega&quot;: null,
+      &quot;&quot;&quot;
+//}
+
+def request = &quot;&quot;&quot;
+{
+    &quot;CardCode&quot;: &quot;${bpCode}&quot;,
+    &quot;DocDate&quot;: &quot;${actualDate}&quot;,
+    &quot;DocDueDate&quot;: &quot;${actualDate}&quot;,
+    &quot;TaxDate&quot;: &quot;${actualDate}&quot;,
+    &quot;Series&quot;: ${series},
+    &quot;U_TS_IdCanje&quot;: ${exchangeId},
+    &quot;U_TS_Participante&quot;: &quot;PRUEBA BIS BIS&quot;,
+    &quot;U_TS_Plataforma&quot;: &quot;AB&quot;,
+    &quot;U_TS_Canal&quot;: &quot;Ecosistema Moderno&quot;,
+    &quot;U_TS_RazonSocial&quot;: &quot;PRUEBA BIS BIS&quot;,
+    &quot;U_TS_Region&quot;: &quot;Centro&quot;,
+    &quot;U_TS_Dinamica&quot;: &quot;Default&quot;,
+    &quot;U_TS_Telefono&quot;: &quot;3335044760&quot;,
+    &quot;U_TS_IDUSUARIO&quot;: &quot;99000044&quot;,
+    &quot;U_TS_PUNTOS&quot;: 2,
+    ${electronicExtension}
+    ${addressExtension}
+    ${physicalExtension}
+    &quot;DocumentLines&quot;: [
+        {
+            &quot;AgreementNo&quot;: ${agreementNo},
+            &quot;ItemCode&quot;: &quot;${itemCode}&quot;,
+            &quot;ItemDescription&quot;: &quot;${itemDescription}&quot;,
+            &quot;Quantity&quot;: 1,
+            &quot;U_TS_Puntos&quot;: ${u_TS_Puntos},
+            &quot;U_TS_Categoria&quot;: &quot;${u_TS_Categoria}&quot;,
+            &quot;U_TS_ClasificacionProducto&quot;: &quot;${u_TS_ClasificacionProducto}&quot;,
+            &quot;U_TS_Canal&quot;: &quot;Ecosistema Moderno&quot;,
+            &quot;U_TS_EmailContacto&quot;: &quot;pablogutierrezmald@gmail.com&quot;,
+            ${electronicDocumentLinesExtension}
+        }
+    ],
+    &quot;Extra&quot;: {
+        &quot;adbox_id&quot;: ${u_TS_IDAdbox},
+        &quot;callback_url&quot;: &quot;https://lab-sap.adventa.solutions/api/whadbox/callback_order/5e64eec9a3f19856a572a5745ab72b67d5c69be82abb&quot;,
+        &quot;callback_url_additional&quot;: &quot;https://lab-sap.adventa.solutions/api/whadbox/callback_order/1f7883a31acdb3b3357fe10a0addc8974029e6db477c02a35d20&quot;,
+        &quot;ereward_platform&quot;: {
+            &quot;url&quot;: &quot;https://v2.apierewards.adventa.solutions/api/pedidos&quot;,
+            &quot;auth&quot;: &quot;Bearer&quot;,
+            &quot;token&quot;: &quot;eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYjY0NWIxYmM4MGUxYzhmM2Q1N2U3MTBlNjNkOTVjMjc4MGIzZDZkYmY2NzBjMDlkY2I5Njc3YTMzMjVjZjZjYzc2ZTAwZTg3ZWQ5NTk2Y2UiLCJpYXQiOjE3ODA1OTcyNjMuNTA5MzE2LCJuYmYiOjE3ODA1OTcyNjMuNTA5MzIsImV4cCI6MTgxMjEzMzI2My40NTM3MDYsInN1YiI6IjE3MSIsInNjb3BlcyI6W119.RtBNcKe7oYa9rgayKNw74c7fepym2x-7_KkVaiZ-_Mh0OBD2mnJHcxzy6FlblOBbBDZ3tdueZW9nMHMjB1X-WgPixC_Zk1F_KCv8RFWN3xom_QB83jVr4NnrTP-RgqGPAp-XuAPS6OfYLDS8VkuDqW_y9xngp-LzPc7_YAvyp-rjHPsE7AwMh4rKpkoMm0slAUsRA06C8OgyE99wufTEgc3km18lXWjOQ80wZ58kBFzcJkvtcvmnk4ROkqP9WFljHUsjtZZ4UQGQOc7NjpyngTJEXFekKQ2yFpXDZd8FRUlA3_pAVKnZRphD74ycZRVFHR-nupect3cX2rcBmg3XOnnj_LxSxhWo2DRDSWehw1s2VarPoWr8ZWdUqopgcj2fUCGqA8MjMZGUbSR4A_oSfOLAe-3hD05YsIAAHIU1bDUhWE7bo6CJXLZzVtxsHAFx14jGTo1aA7AMVQyN4VdWiZVbWQlrnm1sD9j9lXoa8VD4Pr2lWuN4cgTUdv1QN4vVDOtcsDmtjCaF_Cpm69WLoqVJ4DCnNqmeLShLj3KZXFmFoee2BF3beT8Bl_izCYH2XUWfFeI07BWvxvXJ1xDAdGIAlOV-_liPYe7WMLOPABHbpSYXh6Qgqz_PLUM4bhamiPazPE08Pr0VIqGNBUtO_mm5GxGsCcCqX7RlTI6za5E&quot;
+        }
+    }
+}
+&quot;&quot;&quot;
+
+vars.put(&quot;requestBody&quot;, request)
+
+
+body = json[0].body[1]
+agreementItems = body.BlanketAgreements_ItemsLines
+
+// Obtengo el índice
+productIndex = vars.get(&quot;product_index&quot;) as Integer
+index = productIndex.intdiv(iterations)
+
+// Seteo de datos globales
+exchangeId = vars.get(&quot;counter_U_TS_IdCanje&quot;)
+
+// Seteo de datos a partir del índice
+agreementNo = body.AgreementNo
+itemCode = agreementItems[index].ItemNo
+itemDescription = agreementItems[index].ItemDescription
+u_TS_Puntos = agreementItems[index].U_TS_Puntos
+u_TS_Categoria = agreementItems[index].U_TS_Categoria
+u_TS_ClasificacionProducto = agreementItems[index].U_TS_Clasificacionprd
+
+u_TS_IDAdbox = body.U_TS_IDAdbox
+
+bpCode = body.BPCode
+
+addressExtension = &quot;&quot;
+electronicExtension = &quot;&quot;
+physicalExtension = &quot;&quot;
+electronicDocumentLinesExtension = &quot;&quot;
+
+series = 109
+if (u_TS_ClasificacionProducto == &quot;Fisico&quot;) {
+    series = 108
+}
+
+
+//if (u_TS_ClasificacionProducto == &quot;Fisico&quot;) {
+    addressExtension = &quot;&quot;&quot;
+    &quot;AddressExtension&quot;: {
+        &quot;ShipToStreet&quot;: &quot;OBRERO MUNDIAL#644&quot;,
+        &quot;ShipToStreetNo&quot;: &quot;123&quot;,
+        &quot;ShipToBlock&quot;: &quot;N/A&quot;,
+        &quot;ShipToCity&quot;: &quot;BENITO JUAREZ&quot;,
+        &quot;ShipToZipCode&quot;: 0,
+        &quot;ShipToState&quot;: &quot;VER&quot;,
+        &quot;ShipToCountry&quot;: &quot;MX&quot;,
+        &quot;ShipToAddress2&quot;: &quot;N/A&quot;,
+        &quot;U_TS_NumeroInteriorS&quot;: &quot;N/A&quot;,
+        &quot;U_TS_EntreCalle1S&quot;: &quot;N/A&quot;,
+        &quot;U_TS_EntreCalle2S&quot;: &quot;N/A&quot;,
+        &quot;U_TS_ReferenciaS&quot;: &quot;CEDIS PEPSICOGAMESASABRITAS&quot;,
+        &quot;U_TS_CedisSucursalS&quot;: 1003,
+        &quot;U_TS_NombreCedisSucursalS&quot;: &quot;1003- BENITO JUAREZ&quot;
+    },&quot;&quot;&quot;
+
+    physicalExtension = &quot;&quot;&quot;
+	   &quot;U_TS_Contacto&quot;: &quot;PRUEBA BIS BIS&quot;,
+	   &quot;U_TS_Correo&quot;: &quot;pablogutierrezmald@gmail.com&quot;,
+	   &quot;U_TS_FolioCanje&quot;: 171674,&quot;&quot;&quot;
+//}
+//else{
+	electronicExtension = &quot;&quot;&quot;
+        &quot;U_TS_PedidoEReward&quot;: null,
+        &quot;U_TS_ERewardCanjeId&quot;: null,
+        &quot;U_TS_NOMBREUSUARIO&quot;: &quot;PRUEBA&quot;,
+        &quot;U_TS_APELLIDOUSUARIO&quot;: &quot;BIS BIS&quot;,
+        &quot;U_TS_CORREOUSUARIO&quot;: &quot;PabloGutierrezmald@gmail.com&quot;,
+        &quot;U_TS_CELULARUSUARIO&quot;: &quot;22&quot;,&quot;&quot;&quot;
+
+      electronicDocumentLinesExtension = &quot;&quot;&quot;
+		&quot;U_TS_NombreMonedero&quot;: null,
+           &quot;U_TS_TelefonoRecarga&quot;: &quot;&quot;,
+           &quot;U_TS_CompaniaRecarga&quot;: &quot;&quot;,
+           &quot;U_TS_ContactoEntrega&quot;: null,
+           &quot;U_TS_CelularContactoEntrega&quot;: null,
+      &quot;&quot;&quot;
+//}
+
+request = &quot;&quot;&quot;
+{
+    &quot;CardCode&quot;: &quot;${bpCode}&quot;,
+    &quot;DocDate&quot;: &quot;${actualDate}&quot;,
+    &quot;DocDueDate&quot;: &quot;${actualDate}&quot;,
+    &quot;TaxDate&quot;: &quot;${actualDate}&quot;,
+    &quot;Series&quot;: ${series},
+    &quot;U_TS_IdCanje&quot;: ${exchangeId},
+    &quot;U_TS_Participante&quot;: &quot;PRUEBA BIS BIS&quot;,
+    &quot;U_TS_Plataforma&quot;: &quot;AB&quot;,
+    &quot;U_TS_Canal&quot;: &quot;Ecosistema Moderno&quot;,
+    &quot;U_TS_RazonSocial&quot;: &quot;PRUEBA BIS BIS&quot;,
+    &quot;U_TS_Region&quot;: &quot;Centro&quot;,
+    &quot;U_TS_Dinamica&quot;: &quot;Default&quot;,
+    &quot;U_TS_Telefono&quot;: &quot;3335044760&quot;,
+    &quot;U_TS_IDUSUARIO&quot;: &quot;99000044&quot;,
+    &quot;U_TS_PUNTOS&quot;: 2,
+    ${electronicExtension}
+    ${addressExtension}
+    ${physicalExtension}
+    &quot;DocumentLines&quot;: [
+        {
+            &quot;AgreementNo&quot;: ${agreementNo},
+            &quot;ItemCode&quot;: &quot;${itemCode}&quot;,
+            &quot;ItemDescription&quot;: &quot;${itemDescription}&quot;,
+            &quot;Quantity&quot;: 1,
+            &quot;U_TS_Puntos&quot;: ${u_TS_Puntos},
+            &quot;U_TS_Categoria&quot;: &quot;${u_TS_Categoria}&quot;,
+            &quot;U_TS_ClasificacionProducto&quot;: &quot;${u_TS_ClasificacionProducto}&quot;,
+            &quot;U_TS_Canal&quot;: &quot;Ecosistema Moderno&quot;,
+            &quot;U_TS_EmailContacto&quot;: &quot;pablogutierrezmald@gmail.com&quot;,
+            ${electronicDocumentLinesExtension}
+        }
+    ],
+    &quot;Extra&quot;: {
+        &quot;adbox_id&quot;: ${u_TS_IDAdbox},
+        &quot;callback_url&quot;: &quot;https://lab-sap.adventa.solutions/api/whadbox/callback_order/5e64eec9a3f19856a572a5745ab72b67d5c69be82abb&quot;,
+        &quot;callback_url_additional&quot;: &quot;https://lab-sap.adventa.solutions/api/whadbox/callback_order/1f7883a31acdb3b3357fe10a0addc8974029e6db477c02a35d20&quot;,
+        &quot;ereward_platform&quot;: {
+            &quot;url&quot;: &quot;https://v2.apierewards.adventa.solutions/api/pedidos&quot;,
+            &quot;auth&quot;: &quot;Bearer&quot;,
+            &quot;token&quot;: &quot;eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYjY0NWIxYmM4MGUxYzhmM2Q1N2U3MTBlNjNkOTVjMjc4MGIzZDZkYmY2NzBjMDlkY2I5Njc3YTMzMjVjZjZjYzc2ZTAwZTg3ZWQ5NTk2Y2UiLCJpYXQiOjE3ODA1OTcyNjMuNTA5MzE2LCJuYmYiOjE3ODA1OTcyNjMuNTA5MzIsImV4cCI6MTgxMjEzMzI2My40NTM3MDYsInN1YiI6IjE3MSIsInNjb3BlcyI6W119.RtBNcKe7oYa9rgayKNw74c7fepym2x-7_KkVaiZ-_Mh0OBD2mnJHcxzy6FlblOBbBDZ3tdueZW9nMHMjB1X-WgPixC_Zk1F_KCv8RFWN3xom_QB83jVr4NnrTP-RgqGPAp-XuAPS6OfYLDS8VkuDqW_y9xngp-LzPc7_YAvyp-rjHPsE7AwMh4rKpkoMm0slAUsRA06C8OgyE99wufTEgc3km18lXWjOQ80wZ58kBFzcJkvtcvmnk4ROkqP9WFljHUsjtZZ4UQGQOc7NjpyngTJEXFekKQ2yFpXDZd8FRUlA3_pAVKnZRphD74ycZRVFHR-nupect3cX2rcBmg3XOnnj_LxSxhWo2DRDSWehw1s2VarPoWr8ZWdUqopgcj2fUCGqA8MjMZGUbSR4A_oSfOLAe-3hD05YsIAAHIU1bDUhWE7bo6CJXLZzVtxsHAFx14jGTo1aA7AMVQyN4VdWiZVbWQlrnm1sD9j9lXoa8VD4Pr2lWuN4cgTUdv1QN4vVDOtcsDmtjCaF_Cpm69WLoqVJ4DCnNqmeLShLj3KZXFmFoee2BF3beT8Bl_izCYH2XUWfFeI07BWvxvXJ1xDAdGIAlOV-_liPYe7WMLOPABHbpSYXh6Qgqz_PLUM4bhamiPazPE08Pr0VIqGNBUtO_mm5GxGsCcCqX7RlTI6za5E&quot;
+        }
+    }
+}
+&quot;&quot;&quot;
+
+vars.put(&quot;requestBody2&quot;, request)
+</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="TestPlan.comments">Se establecen las variables a usar.</stringProp>
+          </JSR223PreProcessor>
+          <hashTree/>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Create_Order_65">
+            <stringProp name="TestPlan.comments">Servicio de creación de órdenes en SAP.</stringProp>
+            <stringProp name="HTTPSampler.domain">ds01-mxadv.it-adventa.solutions</stringProp>
+            <stringProp name="HTTPSampler.port">50000</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.path">/b1s/v2/Orders</stringProp>
+            <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">${requestBody2}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree/>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Create_Order_64">
+            <stringProp name="TestPlan.comments">Servicio de creación de órdenes en SAP.</stringProp>
+            <stringProp name="HTTPSampler.domain">ds01-mxadv.it-adventa.solutions</stringProp>
+            <stringProp name="HTTPSampler.port">50000</stringProp>
+            <stringProp name="HTTPSampler.protocol">https</stringProp>
+            <stringProp name="HTTPSampler.path">/b1s/v2/Orders</stringProp>
+            <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">${requestBody}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree/>
+          <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="Cookies" enabled="true">
+            <collectionProp name="CookieManager.cookies">
+              <elementProp name="B1SESSION" elementType="Cookie" testname="B1SESSION">
+                <stringProp name="Cookie.value">${sessionCookie}</stringProp>
+                <stringProp name="Cookie.domain">ds01-mxadv.it-adventa.solutions</stringProp>
+                <stringProp name="Cookie.path">/</stringProp>
+                <boolProp name="Cookie.secure">true</boolProp>
+                <longProp name="Cookie.expires">0</longProp>
+                <boolProp name="Cookie.path_specified">true</boolProp>
+                <boolProp name="Cookie.domain_specified">true</boolProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="TestPlan.comments">Se establece de manera manual la cookie de SAP.</stringProp>
+            <boolProp name="CookieManager.clearEachIteration">false</boolProp>
+            <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
+          </CookieManager>
+          <hashTree/>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Headers" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="TestPlan.comments">Cabeceras SAP.</stringProp>
+          </HeaderManager>
+          <hashTree/>
+          <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Counter_U_TS_IdCanje" enabled="true">
+            <stringProp name="CounterConfig.start">${__P(idInicial,699829)}</stringProp>
+            <stringProp name="CounterConfig.end"></stringProp>
+            <stringProp name="CounterConfig.incr">1</stringProp>
+            <stringProp name="CounterConfig.name">counter_U_TS_IdCanje</stringProp>
+            <stringProp name="CounterConfig.format"></stringProp>
+            <boolProp name="CounterConfig.per_user">false</boolProp>
+            <stringProp name="TestPlan.comments">Contador del campo U_TS_IdCanje.</stringProp>
+          </CounterConfig>
+          <hashTree/>
+          <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Product_index" enabled="true">
+            <stringProp name="CounterConfig.start">0</stringProp>
+            <stringProp name="CounterConfig.end"></stringProp>
+            <stringProp name="CounterConfig.incr">1</stringProp>
+            <stringProp name="CounterConfig.name">product_index</stringProp>
+            <stringProp name="CounterConfig.format"></stringProp>
+            <boolProp name="CounterConfig.per_user">false</boolProp>
+            <stringProp name="TestPlan.comments">Este dato se utilizará para identificar qué producto debe enviarse en cada request.</stringProp>
+          </CounterConfig>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
